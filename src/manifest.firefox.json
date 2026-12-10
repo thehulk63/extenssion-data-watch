@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "DataWatch - Website Data Inspector",
+  "short_name": "DataWatch",
+  "version": "1.0.0",
+  "description": "Inspect what data every website silently collects without permission (fingerprinting, device info, cookies, storage, WebRTC) and what it sends over the network.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "datawatch-inspector@local.privacy",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "cookies",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "shared/browser-api.js",
+      "shared/catalog.js",
+      "background/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/page-monitor.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared/browser-api.js", "content/bridge.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "DataWatch - Inspect Website Data",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

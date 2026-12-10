@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataWatch Safety Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>DataWatch</h1>
+          <p>Cross-Browser Privacy &amp; Timeline Inspector</p>
+        </div>
+      </div>
+
+      <div class="sidebar-controls">
+        <button id="btnRefreshAll" class="btn btn-primary">Refresh Tabs</button>
+        <button id="btnClearAll" class="btn btn-ghost">Clear All</button>
+      </div>
+
+      <div class="sidebar-label">Open Monitored Tabs</div>
+      <div id="tabList" class="tab-list">
+        <div class="empty-state">Loading tabs…</div>
+      </div>
+
+      <div class="transparency-box">
+        <h3>Safety Coverage Note</h3>
+        <p><strong>Detected from page entry:</strong> Exact time (`HH:MM:SS.mmm` &amp; `+offset` from entry), browser/device area accessed, script URL/line &amp; frame, actual content/values read, cookies/storage, and outbound requests.</p>
+        <p><strong>Transport layer:</strong> Remote servers also see your network IP and TLS handshake when a connection opens.</p>
+      </div>
+    </aside>
+
+    <main class="main-pane">
+      <header class="main-header">
+        <div class="header-site">
+          <h2 id="dashHost">Select a tab</h2>
+          <div id="dashUrl" class="dash-url"></div>
+        </div>
+        <div class="header-actions">
+          <span id="dashBadge" class="exposure-badge badge-low">Low</span>
+          <span id="dashScore" class="exposure-score">0/100</span>
+          <input id="dashSearch" type="search" placeholder="Search APIs, values, scripts, areas…" />
+          <label class="toggle-chip" title="Hide routine 1st-party SPA state and layout checks">
+            <input id="chkDashHighValue" type="checkbox" checked />
+            <span>High-risk only</span>
+          </label>
+          <button id="btnPauseDash" class="btn btn-ghost">Pause</button>
+          <button id="btnExportTxt" class="btn btn-ghost">Export .txt</button>
+          <button id="btnExportDash" class="btn btn-primary">Export JSON</button>
+        </div>
+      </header>
+
+      <div id="dashWebsiteDetails" class="dash-website-wrap"></div>
+
+      <div id="dashContent" class="dash-content">
+        <div class="empty-state">Select a tab on the left to inspect all browser APIs, 3rd-party tracking, and sensitive accesses.</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/browser-api.js"></script>
+  <script src="../shared/catalog.js"></script>
+  <script src="../shared/ui-helpers.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

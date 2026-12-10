@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataWatch - Website Data Inspector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>DataWatch</h1>
+        <p class="subtitle">Accurate Website Data &amp; Timeline Inspector</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnPause" class="btn btn-ghost" title="Pause or resume monitoring">Pause</button>
+      <button id="btnClear" class="btn btn-ghost" title="Clear data for this tab">Clear</button>
+      <button id="btnExport" class="btn btn-ghost" title="Download JSON safety report">Export</button>
+      <button id="btnDashboard" class="btn btn-primary" title="Open full multi-tab dashboard">Dashboard</button>
+    </div>
+  </header>
+
+  <section class="site-banner">
+    <div class="site-info">
+      <div id="siteHost" class="site-host">Loading current tab…</div>
+      <div id="siteUrl" class="site-url"></div>
+    </div>
+    <div class="exposure-box">
+      <span id="exposureBadge" class="exposure-badge badge-low">Low</span>
+      <span id="exposureScore" class="exposure-score">0/100</span>
+    </div>
+  </section>
+
+  <div id="websiteDetailsContainer" class="website-details-wrap"></div>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div id="statSilent" class="stat-num">0</div>
+      <div class="stat-label">Browser APIs</div>
+    </div>
+    <div class="stat-card">
+      <div id="statThirdParty" class="stat-num">0</div>
+      <div class="stat-label">External 3rd-Parties</div>
+    </div>
+    <div class="stat-card">
+      <div id="statCookies" class="stat-num">0</div>
+      <div class="stat-label">Stored Cookies</div>
+    </div>
+    <div class="stat-card">
+      <div id="statPermissioned" class="stat-num">0</div>
+      <div class="stat-label">Sensitive / Perm</div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Filter by data area, value, script URL, or domain…" />
+    <label class="toggle-chip" title="Hide routine 1st-party SPA state and layout checks">
+      <input id="chkHighValueOnly" type="checkbox" checked />
+      <span>High-risk only</span>
+    </label>
+    <button id="btnRefresh" class="btn btn-ghost">Refresh</button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="privacycheck">IP &amp; Info</button>
+    <button class="tab-btn" data-tab="datataken">Data List</button>
+    <button class="tab-btn" data-tab="silent">Areas</button>
+    <button class="tab-btn" data-tab="timeline">Timeline</button>
+    <button class="tab-btn" data-tab="network">Network</button>
+    <button class="tab-btn" data-tab="storage">Storage</button>
+    <button class="tab-btn" data-tab="permissioned">Sensitive</button>
+  </nav>
+
+  <main id="tabContent" class="content-area">
+    <div class="empty-state">Inspecting active tab…</div>
+  </main>
+
+  <footer class="footer-note">
+    Captures start when you enter a page (document_start) with millisecond timestamps &amp; script source attribution.
+  </footer>
+
+  <script src="../shared/browser-api.js"></script>
+  <script src="../shared/catalog.js"></script>
+  <script src="../shared/ui-helpers.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
